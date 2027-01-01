@@ -21,6 +21,7 @@ import {ActionButton, LinkButton} from '../components/Button';
 import {AgencyGeometryArtwork} from '../components/MediaFrame';
 import {SratoLogo} from '../components/SratoLogo';
 import {ServiceVisual} from '../components/ServiceVisual';
+import {InteractiveGlobe} from '../components/InteractiveGlobe';
 import {ProjectCard} from '../components/ProjectCard';
 import {FaqAccordion} from '../components/FaqAccordion';
 import {Reveal} from '../components/Reveal';
@@ -38,7 +39,7 @@ const MARQUEE_ITEMS = [
 
 const STATIC_PILLARS = [
   {
-    label: '06 Disciplines',
+    label: '6 Disciplines',
     detail: 'Web, apps, AI creative, ads, social, and video under one roof.',
     accent: false,
   },
@@ -99,13 +100,15 @@ export interface HomePageProps {
 
 export function HomePage({initialStats}: HomePageProps = {}) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [spotlightIndex, setSpotlightIndex] = useState(0);
   const [stats, setStats] = useState({
     clientsCount: initialStats?.clientsCount ?? 12,
     revenueLakhs: initialStats?.revenueLakhs ?? '2.5',
   });
 
   useEffect(() => {
+    // Skip redundant client fetch when fresh SSR stats were already passed in.
+    if (initialStats) return;
+
     let active = true;
     fetch('/api/stats')
       .then((res) => (res.ok ? res.json() : null))
@@ -121,7 +124,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialStats]);
 
   const upfrontPillars = [
     {
@@ -142,27 +145,16 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       ? PROJECTS.slice(0, 4)
       : PROJECTS.filter((p) => p.category === activeCategory);
 
-  const activeService = SERVICES[spotlightIndex];
-
   return (
     <div className="bg-[#FEF4E4]">
-      {/* HERO — Inspired by markitup.in's bold conversational greeting + crisp dual CTA + interactive capability showcase */}
-      <section className="relative overflow-hidden bg-[#FEF4E4] border-b border-[#EADBC3]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-[12%] w-[480px] h-[480px] rounded-full bg-[#F4B938]/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-[4%] w-[360px] h-[360px] rounded-full bg-[#F95A2C]/14 blur-3xl"
-        />
-
+      {/* HERO — Clean warm-print surface with calm copy and one focused showcase card */}
+      <section className="relative overflow-hidden bg-[#FEF4E4] border-b border-[#0E1324]/8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-12 pb-16 md:pt-16 md:pb-24 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left Dominant Copy + Animated Hand-Coded SRATO me Logo */}
             <div className="lg:col-span-7 space-y-6">
-              <p className="font-display text-[15px] md:text-[17px] font-medium text-[#555C6E]">
-                Hello world, we are
+              <p className="font-display text-[14px] font-medium text-[#555C6E]">
+                Global digital growth agency
               </p>
 
               <h1 className="sr-only">SRATO me — Websites, Apps, AI and Growth</h1>
@@ -177,8 +169,8 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                 />
               </div>
 
-              <p className="font-display text-[24px] sm:text-[28px] md:text-[34px] font-bold leading-[1.14] tracking-[-0.028em] text-[#0E1324] max-w-[26ch]">
-                A creative digital agency built to move ambitious brands forward.
+              <p className="font-display text-[24px] sm:text-[28px] md:text-[34px] font-medium leading-[1.14] tracking-[-0.02em] text-[#0E1324] max-w-[26ch]">
+                A creative digital agency built to move ambitious brands forward
               </p>
 
               <p className="text-[16px] leading-[1.7] text-[#555C6E] max-w-[52ch]">
@@ -187,7 +179,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                 momentum.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <LinkButton to="/contact" variant="primary" size="lg">
                   Contact Us
                   <ArrowRight className="w-4 h-4" />
@@ -204,121 +196,51 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               </div>
             </div>
 
-            {/* Right Interactive Capability Spotlight Card (zero copy-pasted logos, pure coded interactive switcher) */}
-            <div className="lg:col-span-5">
-              <div className="bg-[#0E1324] text-white rounded-[10px] border border-[#0E1324] shadow-[0_24px_60px_rgba(14,19,36,0.16)] overflow-hidden">
-                <div className="p-6 sm:p-7 border-b border-white/10 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <SratoLogo variant="symbol" tone="dark" waveFlag className="w-8 h-9 shrink-0" />
-                    <div>
-                      <p className="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F4B938]">
-                        Capability Preview
-                      </p>
-                      <p className="text-[13px] text-white/70">Select a service to explore</p>
-                    </div>
-                  </div>
-                  <span className="font-display text-[13px] font-bold text-[#F4B938] tabular-nums">
-                    {activeService.number}/06
-                  </span>
-                </div>
-
-                {/* Preview Visual */}
-                <div className="border-b border-white/10">
-                  <ServiceVisual service={activeService} aspectClass="aspect-[16/9]" />
-                </div>
-
-                {/* Active Service Detail */}
-                <div className="p-6 sm:p-7 space-y-4">
-                  <h2 className="font-display text-[22px] font-semibold text-white">
-                    {activeService.title}
-                  </h2>
-                  <p className="text-[14px] leading-relaxed text-white/75">
-                    {activeService.summary}
-                  </p>
-
-                  {/* Interactive 6-service selector buttons */}
-                  <div className="pt-2 grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                    {SERVICES.map((svc, idx) => {
-                      const Icon = SERVICE_ICONS[idx];
-                      const active = idx === spotlightIndex;
-                      return (
-                        <button
-                          key={svc.id}
-                          type="button"
-                          onClick={() => setSpotlightIndex(idx)}
-                          aria-label={`Preview ${svc.title}`}
-                          aria-pressed={active}
-                          className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-[4px] border text-[11px] font-medium transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#D9232E] border-[#D9232E] text-white'
-                              : 'bg-white/5 border-white/10 text-white/65 hover:bg-white/10 hover:text-white'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                          <span className="tabular-nums">{svc.number}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-between border-t border-white/10">
-                    <span className="text-[12.5px] text-white/60">
-                      {activeService.deliverables.length} core deliverables
-                    </span>
-                    <Link
-                      href={`/services/${activeService.slug}`}
-                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#F4B938] hover:text-white transition-colors"
-                    >
-                      Explore
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+            {/* Right Interactive 3D Globe (mouse-drag rotation, zero extra dependencies) */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <InteractiveGlobe />
             </div>
           </div>
         </div>
       </section>
 
-      {/* KINETIC TICKER */}
-      <div className="bg-[#0E1324] text-[#FEF4E4] py-4 overflow-hidden border-b border-[#0E1324]">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
-            (item, idx) => (
+      {/* QUIET DISCIPLINES STRIP (no infinite looping marquee) */}
+      <div className="bg-[#0E1324] text-[#FEF4E4] py-4 border-b border-[#0E1324]">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          {MARQUEE_ITEMS.map((item, idx) => (
+            <span
+              key={item}
+              className="inline-flex items-center gap-2 text-[13px] font-medium text-[#FEF4E4]/85 whitespace-nowrap"
+            >
               <span
-                key={`${item}-${idx}`}
-                className="inline-flex items-center gap-7 px-7 font-display text-[13.5px] font-medium tracking-[0.08em] uppercase whitespace-nowrap"
-              >
-                <span>{item}</span>
-                <span
-                  aria-hidden="true"
-                  className={`w-2 h-2 rounded-full ${
-                    idx % 3 === 0
-                      ? 'bg-[#F95A2C]'
-                      : idx % 3 === 1
-                        ? 'bg-[#D9232E]'
-                        : 'bg-[#F4B938]'
-                  }`}
-                />
-              </span>
-            ),
-          )}
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full ${
+                  idx % 3 === 0
+                    ? 'bg-[#F95A2C]'
+                    : idx % 3 === 1
+                      ? 'bg-[#D9232E]'
+                      : 'bg-[#F4B938]'
+                }`}
+              />
+              {item}
+            </span>
+          ))}
         </div>
       </div>
 
       {/* UPFRONT TRACK RECORD & AGENCY FOCUS STRIP */}
-      <section className="bg-white border-b border-[#EADBC3]">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-12 md:py-14">
+      <section className="bg-white border-b border-[#0E1324]/8">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-12 md:py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {upfrontPillars.map((item, idx) => (
               <div
                 key={item.label}
                 className={`space-y-1.5 ${
-                  idx > 0 ? 'lg:border-l lg:border-[#EADBC3] lg:pl-7' : ''
+                  idx > 0 ? 'lg:border-l lg:border-[#0E1324]/10 lg:pl-7' : ''
                 }`}
               >
                 <p
-                  className={`font-display text-[26px] md:text-[30px] font-bold tracking-[-0.025em] tabular-nums ${
+                  className={`font-display text-[28px] md:text-[32px] font-medium tabular-nums ${
                     item.accent ? 'text-[#D9232E]' : 'text-[#0E1324]'
                   }`}
                 >
@@ -332,16 +254,16 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       </section>
 
       {/* SERVICES — Bold Modern Agency Grid */}
-      <section id="services" className="py-20 md:py-28 bg-[#FEF4E4] border-b border-[#EADBC3]">
+      <section id="services" className="py-20 md:py-28 bg-[#FEF4E4] border-b border-[#0E1324]/8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  What We Do
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  What we do
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324] mb-3">
-                  Everything you need to grow online.
+                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324] mb-3">
+                  Everything you need to grow online
                 </h2>
                 <p className="text-[16px] leading-[1.65] text-[#555C6E]">
                   One digital partner. Six connected capabilities built to move your business forward.
@@ -349,10 +271,10 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
               >
                 All service details
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
           </Reveal>
@@ -364,33 +286,34 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               return (
                 <Reveal key={service.id} delayMs={idx * 45}>
                   <article
-                    className={`group h-full rounded-[8px] border flex flex-col overflow-hidden transition-all duration-300 ${
+                    className={`group h-full rounded-[12px] border flex flex-col overflow-hidden transition-[border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isDark
-                        ? 'bg-[#0E1324] text-white border-[#0E1324] hover:shadow-[0_18px_40px_rgba(14,19,36,0.18)]'
-                        : 'bg-white text-[#0E1324] border-[#EADBC3] hover:border-[#0E1324]/30 hover:shadow-[0_18px_40px_rgba(14,19,36,0.06)]'
+                        ? 'bg-[#0E1324] text-white border-[#0E1324] hover:shadow-[0_8px_24px_rgba(14,19,36,0.12)]'
+                        : 'bg-white text-[#0E1324] border-[#0E1324]/10 hover:border-[#0E1324]/25 hover:shadow-[0_8px_24px_rgba(14,19,36,0.06)]'
                     }`}
                   >
                     <ServiceVisual
                       service={service}
                       aspectClass="aspect-[16/10]"
-                      className={isDark ? 'border-b border-white/10' : 'border-b border-[#EADBC3]'}
+                      className={isDark ? 'border-b border-white/10' : 'border-b border-[#0E1324]/8'}
                     />
-                    <div className="p-7 flex flex-col flex-1">
+                    <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center justify-between mb-4">
                         <span
-                          className={`font-display text-[13px] font-bold tabular-nums ${
+                          className={`font-display text-[13px] font-medium tabular-nums ${
                             isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
                           }`}
                         >
-                          {service.number}. {service.shortTitle}
+                          {service.number} · {service.shortTitle}
                         </span>
                         <Icon
-                          className={`w-4 h-4 ${isDark ? 'text-[#F4B938]' : 'text-[#0E1324]/60'}`}
+                          className={`w-4 h-4 ${isDark ? 'text-[#F4B938]' : 'text-[#555C6E]'}`}
+                          strokeWidth={1.5}
                         />
                       </div>
 
                       <h3
-                        className={`font-display text-[22px] font-semibold tracking-[-0.02em] mb-2.5 ${
+                        className={`font-display text-[22px] font-medium mb-2 ${
                           isDark ? 'text-white' : 'text-[#0E1324]'
                         }`}
                       >
@@ -441,11 +364,11 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-10">
               <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Selected Work
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  Selected work
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324] mb-3">
-                  Good ideas deserve exceptional execution.
+                <h2 className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324] mb-3">
+                  Good ideas deserve exceptional execution
                 </h2>
                 <p className="text-[14.5px] text-[#555C6E]">
                   These concept demonstrations illustrate our craft and capability. Verified
@@ -504,11 +427,11 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-5 flex flex-col">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#F4B938] mb-3">
+                <p className="font-display text-[13px] font-medium text-[#F4B938] mb-3">
                   Why SRATO me
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-5">
-                  Built around your ambition.
+                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white mb-5">
+                  Built around your ambition
                 </h2>
                 <p className="text-[15.5px] leading-[1.7] text-white/75 mb-10 max-w-[44ch]">
                   One winding path from first idea to planted flag—clear strategy, coordinated
@@ -551,11 +474,11 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
               <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#0E1324]/75 mb-3">
-                  Our Process
+                <p className="font-display text-[13px] font-medium text-[#0E1324]/75 mb-3">
+                  Our process
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324]">
-                  From first idea to lasting impact.
+                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324]">
+                  From first idea to lasting impact
                 </h2>
               </div>
               <SratoLogo variant="symbol" tone="gold" waveFlag className="w-12 h-14 shrink-0" />
@@ -594,11 +517,11 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
               <div className="lg:col-span-7">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Client Voices
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  Client voices
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324]">
-                  Good work speaks through the people behind it.
+                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324]">
+                  Good work speaks through the people behind it
                 </h2>
               </div>
               <div className="lg:col-span-5">
@@ -638,11 +561,11 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-4">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Frequently Asked
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  Frequently asked
                 </p>
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1324] mb-4">
-                  Clear answers before we begin.
+                <h2 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324] mb-4">
+                  Clear answers before we begin
                 </h2>
                 <p className="text-[15px] leading-[1.65] text-[#555C6E] mb-7">
                   Have a specific question about scope, timelines, or international collaboration?
@@ -663,10 +586,6 @@ export function HomePage({initialStats}: HomePageProps = {}) {
 
       {/* FINAL CTA */}
       <section className="bg-[#D9232E] text-white relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#F4B938]/20 blur-3xl"
-        />
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -677,14 +596,14 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                   waveFlag
                   className="w-[240px] h-auto"
                 />
-                <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
-                  Let&apos;s build what&apos;s next.
+                <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.8rem)] font-medium leading-[1.04] tracking-[-0.03em] text-white">
+                  Let&apos;s build what&apos;s next
                 </h2>
                 <p className="text-[17px] leading-[1.65] text-white/90 max-w-[50ch]">
                   Ready to launch a website, app, creative campaign, or full growth partnership?
                 </p>
               </div>
-              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
+              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-4">
                 <LinkButton to="/contact" variant="dark" size="lg">
                   Start a Project
                   <ArrowRight className="w-4 h-4" />

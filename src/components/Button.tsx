@@ -18,13 +18,13 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-[13px] min-h-[38px]',
-  md: 'px-6 py-3 text-[14px] min-h-[44px]',
-  lg: 'px-7 py-3.5 text-[15px] min-h-[48px]',
+  sm: 'px-4 py-2 text-[13px] min-h-[36px]',
+  md: 'px-5 py-2.5 text-[14px] min-h-[44px]',
+  lg: 'px-6 py-3 text-[15px] min-h-[48px]',
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] whitespace-nowrap shrink-0 rounded-[4px] transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap shrink-0 rounded-[8px] transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed';
 
 interface LinkButtonProps {
   to: string;

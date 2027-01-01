@@ -73,83 +73,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Official Brand Identity Showcase */}
-      <section className="py-20 md:py-24 border-b border-[#EADBC3] bg-white">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-          <Reveal>
-            <div className="max-w-2xl mb-12">
-              <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                Official Brand Identity
-              </p>
-              <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0E1324] mb-3">
-                One bold voice. One unmistakable mark.
-              </h2>
-              <p className="text-[15px] leading-[1.65] text-[#555C6E]">
-                The SRATO me horizontal title leads every headline and touchpoint, paired with our
-                winding S-path and crimson flag emblem symbolizing direction and forward progress.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 bg-[#FEF4E4] border border-[#EADBC3] rounded-[8px] p-8 md:p-12 flex flex-col justify-between">
-              <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#555C6E]">
-                01 · Primary Coded Logo (Light Canvas)
-              </span>
-              <div className="my-10 flex items-center justify-center">
-                <SratoLogo
-                  variant="full"
-                  tone="light"
-                  showTagline
-                  waveFlag
-                  className="w-full max-w-[400px] h-auto"
-                />
-              </div>
-              <div className="flex flex-wrap gap-3 text-[12.5px] text-[#555C6E]">
-                <span>Warm Cream #FEF4E4</span>
-                <span aria-hidden="true">·</span>
-                <span>Ink Navy #0E1324</span>
-                <span aria-hidden="true">·</span>
-                <span>Crimson #D9232E</span>
-                <span aria-hidden="true">·</span>
-                <span>Orange #F95A2C</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-[#F4B938] border border-[#0E1324]/15 rounded-[8px] p-8 flex flex-col justify-between">
-              <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0E1324]/80">
-                02 · Animated Flag Symbol (Marigold)
-              </span>
-              <div className="my-6 flex items-center justify-center flex-1">
-                <SratoLogo
-                  variant="symbol"
-                  tone="gold"
-                  waveFlag
-                  className="w-full max-w-[180px] h-auto"
-                />
-              </div>
-              <span className="text-[12.5px] font-medium text-[#0E1324]/80">
-                Marigold Gold #F4B938 · Header &amp; Favicon
-              </span>
-            </div>
-
-            <div className="lg:col-span-12 bg-[#0E1324] border border-[#0E1324] rounded-[8px] p-8 md:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-              <div>
-                <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#F4B938] block mb-1">
-                  03 · Dark Surface Variant
-                </span>
-                <p className="text-[14px] text-white/70">
-                  Pure scalable SVG logo — crisp on every screen size with zero raster blur.
-                </p>
-              </div>
-              <SratoLogo variant="full" tone="dark" showTagline waveFlag className="w-[260px] h-auto shrink-0" />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Our Story */}
-      <section className="py-20 md:py-28 border-b border-[#EADBC3] bg-[#FEF4E4]">
+      <section className="py-20 md:py-28 border-b border-[#EADBC3] bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-6">

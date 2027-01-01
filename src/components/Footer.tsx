@@ -38,7 +38,7 @@ export function Footer() {
 
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-10">
             <div className="space-y-4">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Company
               </h3>
               <ul className="space-y-2.5 text-[14px] text-white/75">
@@ -71,7 +71,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Services
               </h3>
               <ul className="space-y-2.5 text-[14px] text-white/75">
@@ -89,7 +89,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4 col-span-2 sm:col-span-1">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Contact
               </h3>
               <div className="space-y-2.5 text-[14px] text-white/75">

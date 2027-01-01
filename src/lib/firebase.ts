@@ -1,3 +1,5 @@
+'use client';
+
 import {getApp, getApps, initializeApp} from 'firebase/app';
 import {getAuth, GoogleAuthProvider, signInWithPopup, signOut} from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';

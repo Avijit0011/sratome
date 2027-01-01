@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
+import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
 import {ProjectItem} from '../data/projects';
 import {MediaFrame, SocialMediaArtwork} from './MediaFrame';
@@ -16,7 +16,7 @@ export function ProjectCard({
   return (
     <article className="group flex flex-col h-full">
       <Link
-        to={`/work/${project.slug}`}
+        href={`/work/${project.slug}`}
         className="block overflow-hidden border border-[#EADBC3] bg-[#FFF9F0] mb-5 rounded-[6px] transition-shadow duration-300 group-hover:shadow-[0_14px_34px_rgba(14,19,36,0.08)]"
       >
         {project.visualType === 'graphic-campaign' ? (
@@ -45,7 +45,7 @@ export function ProjectCard({
 
       <h3 className="font-display text-[21px] md:text-[23px] font-semibold tracking-[-0.02em] text-[#0E1324] mb-2 leading-snug">
         <Link
-          to={`/work/${project.slug}`}
+          href={`/work/${project.slug}`}
           className="hover:text-[#D9232E] transition-colors"
         >
           {project.title}
@@ -58,7 +58,7 @@ export function ProjectCard({
 
       <div className="mt-auto">
         <Link
-          to={`/work/${project.slug}`}
+          href={`/work/${project.slug}`}
           className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E1324] group-hover:text-[#D9232E] transition-colors"
         >
           View Project

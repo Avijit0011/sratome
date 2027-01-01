@@ -1,0 +1,61 @@
+import type {Metadata} from 'next';
+import React from 'react';
+import {Layout} from '../components/Layout';
+import './globals.css';
+
+const FAVICON_DATA_URL =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='12' fill='%23F4B938'/%3E%3Cpath d='M18 51C29 50 40 44 37 36C34 29 19 30 20 22C21 16 29 14 33 13' stroke='%230E1324' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 20V8' stroke='%230E1324' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M34 9C40 7 45 11 51 9C49 14 48 16 44 17C39 18 37 16 34 17V9Z' fill='%23C92A22'/%3E%3C/svg%3E";
+
+export const metadata: Metadata = {
+  title: {
+    default: 'SRATO me — Websites, Apps, AI and Growth',
+    template: '%s | SRATO me',
+  },
+  description:
+    'Hello world, we are SRATO me — a global digital growth agency crafting websites, mobile apps, AI creative, performance marketing, social media, and video production.',
+  icons: {
+    icon: [{url: FAVICON_DATA_URL, type: 'image/svg+xml'}],
+  },
+  openGraph: {
+    title: 'SRATO me — Websites, Apps, AI and Growth',
+    description:
+      'Websites, apps, AI creative, and performance marketing built for ambitious businesses worldwide.',
+    type: 'website',
+    siteName: 'SRATO me',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SRATO me — Websites, Apps, AI and Growth',
+    description:
+      'Websites, apps, AI creative, and performance marketing built for ambitious businesses worldwide.',
+  },
+};
+
+const JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SRATO me',
+  slogan: 'Websites, Apps, AI and Growth.',
+  description:
+    'A global digital agency combining technology, creativity and marketing to help businesses establish, manage and grow their digital presence.',
+  areaServed: 'Worldwide',
+});
+
+export default function RootLayout({children}: {children: React.ReactNode}) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON_LD}} />
+      </head>
+      <body className="bg-[#FEF4E4] text-[#0E1324] antialiased selection:bg-[#D9232E]/15 selection:text-[#0E1324]">
+        <Layout>{children}</Layout>
+      </body>
+    </html>
+  );
+}

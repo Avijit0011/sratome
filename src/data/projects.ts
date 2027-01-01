@@ -70,7 +70,7 @@ export const PROJECTS: ProjectItem[] = [
     resultsNote:
       'This is a self-initiated concept project created to illustrate SRATO me design standards. Verified commercial metrics are published only for actual commissioned client work.',
     visualType: 'photo-arch',
-    imageSrc: '/src/assets/images/portfolio_showcase_arch_1798630566506.jpg',
+    imageSrc: '/images/portfolio_showcase_arch_1798630566506.jpg',
     imageAlt: 'Minimalist white concrete gallery interior displaying sculptural ceramic vessels and brushed aluminum tables',
     featuredSpan: 'wide',
   },
@@ -100,7 +100,7 @@ export const PROJECTS: ProjectItem[] = [
     resultsNote:
       'Concept demonstration only. No real client engagement or performance metrics are implied.',
     visualType: 'photo-web',
-    imageSrc: '/src/assets/images/service_web_dev_1798630564719.jpg',
+    imageSrc: '/images/service_web_dev_1798630564719.jpg',
     imageAlt: 'Silver laptop and smartphone on a matte light gray stone surface presenting a clean editorial corporate website',
     featuredSpan: 'standard',
   },
@@ -130,7 +130,7 @@ export const PROJECTS: ProjectItem[] = [
     resultsNote:
       'Concept demonstration only. Designed to showcase mobile product design methodology.',
     visualType: 'photo-mobile',
-    imageSrc: '/src/assets/images/service_mobile_app_1798630567222.jpg',
+    imageSrc: '/images/service_mobile_app_1798630567222.jpg',
     imageAlt: 'Two minimalist titanium smartphones hovering above a plaster plinth showcasing a mobile dashboard and profile UI',
     featuredSpan: 'standard',
   },
@@ -160,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     resultsNote:
       'Self-initiated concept project illustrating creative testing capability. No live ad spend metrics are claimed.',
     visualType: 'photo-ai',
-    imageSrc: '/src/assets/images/service_ai_creative_1798630567149.jpg',
+    imageSrc: '/images/service_ai_creative_1798630567149.jpg',
     imageAlt: 'Frosted glass prism refracting electric blue light across acrylic layers for an advertising campaign concept',
     featuredSpan: 'wide',
   },
@@ -219,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     resultsNote:
       'Concept production showcase only. Verified outcomes are presented only for commissioned engagements.',
     visualType: 'photo-production',
-    imageSrc: '/src/assets/images/service_creative_prod_1798630568582.jpg',
+    imageSrc: '/images/service_creative_prod_1798630568582.jpg',
     imageAlt: 'Minimalist creative production editing desk showing monochrome cinema grading on a reference monitor',
     featuredSpan: 'standard',
   },

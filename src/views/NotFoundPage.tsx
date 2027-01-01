@@ -1,15 +1,9 @@
 import React from 'react';
 import {ArrowLeft} from 'lucide-react';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {LinkButton} from '../components/Button';
 import {SratoLogo} from '../components/SratoLogo';
 
 export function NotFoundPage() {
-  useDocumentMeta({
-    title: 'Page Not Found',
-    description: 'The page you requested could not be found on SRATO me.',
-  });
-
   return (
     <section className="py-28 md:py-36 bg-[#FEF4E4]">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col items-start">

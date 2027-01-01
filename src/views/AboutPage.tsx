@@ -1,6 +1,5 @@
 import React from 'react';
 import {ArrowRight} from 'lucide-react';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {TEAM_PLACEHOLDERS} from '../data/siteConfig';
 import {AgencyGeometryArtwork, MediaFrame} from '../components/MediaFrame';
 import {SratoLogo} from '../components/SratoLogo';
@@ -50,12 +49,6 @@ const APPROACH_STEPS = [
 ];
 
 export function AboutPage() {
-  useDocumentMeta({
-    title: 'About Us',
-    description:
-      'Learn about SRATO me—our story, mission, vision, values, brand identity, and approach to websites, apps, AI creative, and growth.',
-  });
-
   return (
     <div className="bg-[#FEF4E4]">
       {/* Header featuring the Main Title */}
@@ -161,7 +154,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-6">
               <MediaFrame
-                src="/src/assets/images/portfolio_showcase_arch_1798630566506.jpg"
+                src="/images/portfolio_showcase_arch_1798630566506.jpg"
                 alt="Minimalist architectural studio interior representing the calm, intentional aesthetic of SRATO me"
                 aspectClass="aspect-[4/3] lg:h-full"
                 className="border border-[#EADBC3] rounded-[8px] lg:h-full"

@@ -1,5 +1,7 @@
+'use client';
+
 import React, {useEffect, useState} from 'react';
-import {Link} from 'react-router-dom';
+import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,7 +17,6 @@ import {SERVICES} from '../data/services';
 import {PROJECTS, PROJECT_CATEGORIES, ProjectCategory} from '../data/projects';
 import {FAQ_ITEMS, TESTIMONIAL_PLACEHOLDERS} from '../data/siteConfig';
 import {downloadAgencyBrochure} from '../utils/brochure';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {ActionButton, LinkButton} from '../components/Button';
 import {AgencyGeometryArtwork} from '../components/MediaFrame';
 import {SratoLogo} from '../components/SratoLogo';
@@ -89,16 +90,20 @@ const PROCESS_STAGES = [
   {number: '05', title: 'Grow', description: 'Manage, optimize and improve continuously.'},
 ];
 
-export function HomePage() {
-  useDocumentMeta({
-    title: 'SRATO me — Websites, Apps, AI and Growth',
-    description:
-      'Hello world, we are SRATO me — a global digital growth agency crafting websites, mobile apps, AI creative, performance marketing, social media, and video production.',
-  });
+export interface HomePageProps {
+  initialStats?: {
+    clientsCount: number;
+    revenueLakhs: string;
+  };
+}
 
+export function HomePage({initialStats}: HomePageProps = {}) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [spotlightIndex, setSpotlightIndex] = useState(0);
-  const [stats, setStats] = useState({clientsCount: 12, revenueLakhs: '2.5'});
+  const [stats, setStats] = useState({
+    clientsCount: initialStats?.clientsCount ?? 12,
+    revenueLakhs: initialStats?.revenueLakhs ?? '2.5',
+  });
 
   useEffect(() => {
     let active = true;
@@ -261,7 +266,7 @@ export function HomePage() {
                       {activeService.deliverables.length} core deliverables
                     </span>
                     <Link
-                      to={`/services/${activeService.slug}`}
+                      href={`/services/${activeService.slug}`}
                       className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#F4B938] hover:text-white transition-colors"
                     >
                       Explore
@@ -343,7 +348,7 @@ export function HomePage() {
                 </p>
               </div>
               <Link
-                to="/services"
+                href="/services"
                 className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
               >
                 All service details
@@ -410,7 +415,7 @@ export function HomePage() {
 
                       <div className="mt-auto">
                         <Link
-                          to={`/services/${service.slug}`}
+                          href={`/services/${service.slug}`}
                           className={`inline-flex items-center gap-1.5 text-[14px] font-semibold transition-colors ${
                             isDark
                               ? 'text-[#F4B938] group-hover:text-white'
@@ -448,7 +453,7 @@ export function HomePage() {
                 </p>
               </div>
               <Link
-                to="/work"
+                href="/work"
                 className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
               >
                 Explore all work

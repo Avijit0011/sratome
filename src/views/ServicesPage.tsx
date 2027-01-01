@@ -1,20 +1,13 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
+import Link from 'next/link';
 import {ArrowRight, ArrowUpRight, Check} from 'lucide-react';
 import {SERVICES} from '../data/services';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {ServiceVisual} from '../components/ServiceVisual';
 import {SratoLogo} from '../components/SratoLogo';
 import {LinkButton} from '../components/Button';
 import {Reveal} from '../components/Reveal';
 
 export function ServicesPage() {
-  useDocumentMeta({
-    title: 'Services',
-    description:
-      'Explore all six SRATO me capabilities: Digital Development, Mobile Applications, AI Creative & Advertising, Performance Marketing, Social Media Management, and Creative Production.',
-  });
-
   return (
     <div className="bg-[#FEF4E4]">
       <section className="border-b border-[#EADBC3] py-16 md:py-24 bg-[#FEF4E4]">
@@ -218,7 +211,7 @@ export function ServicesPage() {
                           <ArrowRight className="w-4 h-4" />
                         </LinkButton>
                         <Link
-                          to={`/services/${service.slug}`}
+                          href={`/services/${service.slug}`}
                           className={`inline-flex items-center gap-1.5 text-[14px] font-semibold transition-colors ${
                             isDark
                               ? 'text-[#F4B938] hover:text-white'

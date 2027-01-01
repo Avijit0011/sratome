@@ -1,5 +1,7 @@
+'use client';
+
 import React, {useEffect} from 'react';
-import {useLocation} from 'react-router-dom';
+import {usePathname} from 'next/navigation';
 import {Navbar} from './Navbar';
 import {Footer} from './Footer';
 import {BrandPreloader} from './BrandPreloader';
@@ -9,18 +11,18 @@ interface LayoutProps {
 }
 
 export function Layout({children}: LayoutProps) {
-  const {pathname, hash} = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.slice(1));
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
       if (target) {
         target.scrollIntoView({behavior: 'smooth'});
         return;
       }
     }
     window.scrollTo({top: 0, behavior: 'auto'});
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FEF4E4] text-[#0E1324]">

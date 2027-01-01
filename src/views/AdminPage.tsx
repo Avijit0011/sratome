@@ -1,3 +1,5 @@
+'use client';
+
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {onAuthStateChanged, type User} from 'firebase/auth';
 import {
@@ -12,7 +14,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import {auth, authFetch, logOut, signInWithGoogle} from '../lib/firebase';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {ActionButton, LinkButton} from '../components/Button';
 import {SratoLogo} from '../components/SratoLogo';
 
@@ -62,11 +63,6 @@ function formatDate(iso: string): string {
 }
 
 export function AdminPage() {
-  useDocumentMeta({
-    title: 'Admin Portal',
-    description: 'Manage SRATO me client inquiries and homepage track-record numbers.',
-  });
-
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [userRole, setUserRole] = useState<'admin' | 'member' | null>(null);

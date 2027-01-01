@@ -1,5 +1,8 @@
+'use client';
+
 import React, {useEffect, useState} from 'react';
-import {Link, useLocation} from 'react-router-dom';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 import {Menu, X} from 'lucide-react';
 import {SratoLogo} from './SratoLogo';
 import {LinkButton} from './Button';
@@ -12,13 +15,13 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const location = useLocation();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -28,8 +31,8 @@ export function Navbar() {
   }, []);
 
   const isActive = (to: string) => {
-    if (to === '/') return location.pathname === '/';
-    return location.pathname.startsWith(to);
+    if (to === '/') return pathname === '/';
+    return pathname?.startsWith(to) ?? false;
   };
 
   return (
@@ -41,9 +44,8 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-[1280px] mx-auto h-full px-5 sm:px-6 md:px-10 flex items-center justify-between gap-6">
-        {/* Zone 1: Pure hand-coded animated SRATO me logo */}
         <Link
-          to="/"
+          href="/"
           aria-label="SRATO me Home"
           className="srato-header-logo inline-flex items-center shrink-0 whitespace-nowrap focus-visible:rounded-sm"
         >
@@ -56,14 +58,13 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Zone 2: Clean single-line navigation links */}
         <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((item) => {
             const active = isActive(item.to);
             return (
               <Link
                 key={item.to}
-                to={item.to}
+                href={item.to}
                 data-active={active ? 'true' : 'false'}
                 className={`nav-link-underline text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   active ? 'text-[#0E1324]' : 'text-[#555C6E] hover:text-[#0E1324]'
@@ -75,7 +76,6 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action + Mobile trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden md:block">
             <LinkButton to="/contact" variant="primary" size="sm">
@@ -95,7 +95,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
@@ -107,7 +106,7 @@ export function Navbar() {
               return (
                 <Link
                   key={item.to}
-                  to={item.to}
+                  href={item.to}
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center min-h-[46px] px-2 text-[16px] font-medium border-b border-[#EADBC3]/60 transition-colors ${
                     active ? 'text-[#D9232E]' : 'text-[#0E1324] hover:text-[#D9232E]'

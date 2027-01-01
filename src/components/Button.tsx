@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
+import Link from 'next/link';
 
 type ButtonVariant = 'primary' | 'secondary' | 'dark' | 'gold' | 'outline-light';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -42,7 +42,7 @@ export function LinkButton({
   children,
 }: LinkButtonProps) {
   return (
-    <Link to={to} className={`${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}>
+    <Link href={to} className={`${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}>
       {children}
     </Link>
   );

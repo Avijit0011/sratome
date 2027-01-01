@@ -1,26 +1,12 @@
 import React from 'react';
-import {Link, useParams} from 'react-router-dom';
+import Link from 'next/link';
 import {ArrowLeft, ArrowRight, Check} from 'lucide-react';
-import {getServiceBySlug, SERVICES} from '../data/services';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
+import {SERVICES, type ServiceItem} from '../data/services';
 import {ServiceVisual} from '../components/ServiceVisual';
 import {SratoLogo} from '../components/SratoLogo';
 import {LinkButton} from '../components/Button';
-import {NotFoundPage} from './NotFoundPage';
 
-export function ServiceDetailPage() {
-  const {slug} = useParams<{slug: string}>();
-  const service = slug ? getServiceBySlug(slug) : undefined;
-
-  useDocumentMeta({
-    title: service ? service.title : 'Service Not Found',
-    description: service ? service.summary : 'Requested service page could not be located.',
-  });
-
-  if (!service) {
-    return <NotFoundPage />;
-  }
-
+export function ServiceDetailPage({service}: {service: ServiceItem}) {
   const currentIndex = SERVICES.findIndex((s) => s.slug === service.slug);
   const nextService = SERVICES[(currentIndex + 1) % SERVICES.length];
 
@@ -29,7 +15,7 @@ export function ServiceDetailPage() {
       <section className="border-b border-[#EADBC3] pt-12 pb-16 md:pt-16 md:pb-24 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Link
-            to="/services"
+            href="/services"
             className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#555C6E] hover:text-[#0E1324] transition-colors mb-10"
           >
             <ArrowLeft className="w-4 h-4" />

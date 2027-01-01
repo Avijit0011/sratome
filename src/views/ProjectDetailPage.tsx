@@ -1,26 +1,12 @@
 import React from 'react';
-import {Link, useParams} from 'react-router-dom';
+import Link from 'next/link';
 import {ArrowLeft, ArrowRight, Check} from 'lucide-react';
-import {getProjectBySlug, PROJECTS} from '../data/projects';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
+import {PROJECTS, type ProjectItem} from '../data/projects';
 import {MediaFrame, SocialMediaArtwork} from '../components/MediaFrame';
 import {SratoLogo} from '../components/SratoLogo';
 import {LinkButton} from '../components/Button';
-import {NotFoundPage} from './NotFoundPage';
 
-export function ProjectDetailPage() {
-  const {slug} = useParams<{slug: string}>();
-  const project = slug ? getProjectBySlug(slug) : undefined;
-
-  useDocumentMeta({
-    title: project ? `${project.title} (Concept Project)` : 'Project Not Found',
-    description: project ? project.shortDescription : 'Requested project page could not be located.',
-  });
-
-  if (!project) {
-    return <NotFoundPage />;
-  }
-
+export function ProjectDetailPage({project}: {project: ProjectItem}) {
   const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
@@ -29,7 +15,7 @@ export function ProjectDetailPage() {
       <section className="pt-12 pb-14 md:pt-16 md:pb-20 border-b border-[#EADBC3]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Link
-            to="/work"
+            href="/work"
             className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#555C6E] hover:text-[#0E1324] transition-colors mb-10"
           >
             <ArrowLeft className="w-4 h-4" />

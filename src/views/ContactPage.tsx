@@ -1,10 +1,11 @@
+'use client';
+
 import React, {useEffect, useMemo, useState} from 'react';
-import {useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'next/navigation';
 import {AlertCircle, CheckCircle2, Copy, Mail, Send} from 'lucide-react';
 import {z} from 'zod';
 import {SERVICES} from '../data/services';
 import {SITE_CONFIG} from '../data/siteConfig';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {SratoLogo} from '../components/SratoLogo';
 import {ActionButton} from '../components/Button';
 import {Reveal} from '../components/Reveal';
@@ -58,13 +59,7 @@ const BUDGET_OPTIONS = [
 ];
 
 export function ContactPage() {
-  useDocumentMeta({
-    title: 'Contact',
-    description:
-      'Start a conversation with SRATO me. Share your project brief to discuss websites, mobile apps, AI creative, performance marketing, social media, or video production.',
-  });
-
-  const [searchParams] = useSearchParams();
+  const searchParams = useSearchParams();
   const initialService = useMemo(() => {
     const param = searchParams.get('service');
     if (param && SERVICE_OPTIONS.includes(param)) return param;

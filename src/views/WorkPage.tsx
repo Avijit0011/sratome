@@ -1,19 +1,14 @@
+'use client';
+
 import React, {useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {PROJECTS, PROJECT_CATEGORIES, ProjectCategory} from '../data/projects';
-import {useDocumentMeta} from '../hooks/useDocumentMeta';
 import {ProjectCard} from '../components/ProjectCard';
 import {SratoLogo} from '../components/SratoLogo';
 import {LinkButton} from '../components/Button';
 import {Reveal} from '../components/Reveal';
 
 export function WorkPage() {
-  useDocumentMeta({
-    title: 'Our Work',
-    description:
-      'Explore SRATO me concept projects across websites, mobile applications, AI advertising, social media systems, and creative production.',
-  });
-
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
 
   const filtered =

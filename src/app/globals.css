@@ -4,7 +4,7 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* SRATO me unified brand palette */
+  /* Sratome unified brand palette */
   --color-brand-cream: #fef4e4;
   --color-brand-cream-soft: #fff9f0;
   --color-brand-white: #ffffff;
@@ -63,13 +63,29 @@
     .srato-tagline-enter,
     .loader-bar-fill,
     .loader-exit,
-    .hero-float-slow {
+    .hero-float-slow,
+    .cta-line-rise,
+    .cta-rule-draw,
+    .svc-icon-digital-development,
+    .svc-icon-mobile-applications,
+    .svc-icon-ai-creative-advertising,
+    .svc-icon-performance-marketing,
+    .svc-icon-social-media-management,
+    .svc-icon-creative-production {
       animation: none !important;
       stroke-dashoffset: 0 !important;
       opacity: 1 !important;
       transform: none !important;
     }
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .reveal-item {
@@ -84,6 +100,194 @@
 .reveal-item.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Superalign-inspired single-line CTA reveal (triggered by parent .reveal-item.is-visible) */
+.cta-line-rise {
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-rule-draw {
+  transform: scaleX(0);
+  transition: transform 0.75s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible .cta-line-rise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item.is-visible .cta-rule-draw {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   Transitions.dev recipes (Jakub Antalik, MIT/free recipes)
+   - Accordion expand (grid-template-rows 0fr <-> 1fr)
+   - Button press and hover (fast in, slow out, tactile dip)
+   - Learn more hover (chevron shifts and opens on hover)
+   ========================================================= */
+:root {
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --press-hover-in: 120ms;
+  --press-hover-out: 200ms;
+  --press-dur: 80ms;
+  --press-release: 150ms;
+  --press-scale: 0.97;
+  --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --learn-shift: 2px;
+  --learn-spread: 8deg;
+  --learn-in: 300ms;
+  --learn-out: 300ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Accordion */
+.t-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
+}
+.t-acc-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity var(--acc-collapse) var(--acc-ease),
+    filter var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel-inner {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--acc-expand) var(--acc-ease),
+    filter var(--acc-expand) var(--acc-ease);
+}
+.t-acc-chevron {
+  display: inline-flex;
+  transform: scaleY(1);
+  transform-origin: center;
+  transition: transform var(--acc-chevron) var(--acc-ease);
+}
+.t-acc-chevron path {
+  vector-effect: non-scaling-stroke;
+}
+.t-acc[data-open="true"] .t-acc-chevron {
+  transform: scaleY(-1);
+}
+
+/* Button press and hover */
+.t-press {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .t-press:hover {
+    transition-duration:
+      var(--press-release),
+      var(--press-hover-in),
+      var(--press-hover-in),
+      var(--press-hover-in);
+  }
+}
+.t-press:active {
+  scale: var(--press-scale);
+  transition-duration:
+    var(--press-dur),
+    var(--press-hover-in),
+    var(--press-hover-in),
+    var(--press-hover-in);
+}
+
+/* Learn more hover */
+.t-learn-chevron {
+  display: inline-flex;
+  transform: translateX(0);
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn-arm {
+  transform-box: view-box;
+  transform-origin: 10px 8px;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn:hover .t-learn-chevron {
+  transform: translateX(var(--learn-shift));
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm {
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm-top {
+  transform: rotate(var(--learn-spread));
+}
+.t-learn:hover .t-learn-arm-bot {
+  transform: rotate(calc(var(--learn-spread) * -1));
+}
+
+/* Transitions.dev — Checkbox check stroke-draw */
+.t-check {
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-check svg path {
+  stroke-dasharray: 15;
+  stroke-dashoffset: 15;
+  transition: stroke-dashoffset 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-check[aria-checked="true"] svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-acc-panel,
+  .t-acc-panel-inner,
+  .t-acc-chevron,
+  .t-learn-chevron,
+  .t-learn-arm,
+  .t-check,
+  .t-check svg path {
+    transition: none !important;
+  }
+  .t-press:active {
+    scale: none;
+  }
+  .t-skel-bar {
+    animation: none !important;
+  }
+}
+
+/* Transitions.dev — Skeleton loader pulse for pending content */
+@keyframes t-skel-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.t-skel-bar {
+  background-color: rgba(14, 19, 36, 0.08);
+  animation: t-skel-pulse 1.6s ease-in-out infinite;
 }
 
 .nav-link-underline {
@@ -110,7 +314,7 @@
 }
 
 /* =========================================================
-   Hand-coded SVG SRATO me Logo Choreography
+   Hand-coded SVG Sratome Logo Choreography
    Used consistently across Preloader, Header, Hero, and Footer
    ========================================================= */
 @keyframes sratoPathDraw {
@@ -206,6 +410,20 @@
   animation: sratoPathDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes sratoLaneFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.srato-lane-fade {
+  opacity: 0;
+  animation: sratoLaneFade 0.45s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .srato-pole-rise {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -247,18 +465,55 @@
   animation: sratoTaglineEnter 0.45s 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Header logo subtle hover wave (no perpetual idle loop) */
+/* Header logo interactive hover choreography (plays only on hover, zero idle loop) */
+@keyframes sratoFlagHoverWave {
+  0%,
+  100% {
+    transform: rotate(0deg) skewY(0deg) scaleX(1);
+  }
+  25% {
+    transform: rotate(9deg) skewY(-8deg) scaleX(1.04);
+  }
+  50% {
+    transform: rotate(-5deg) skewY(5deg) scaleX(0.96);
+  }
+  75% {
+    transform: rotate(6deg) skewY(-5deg) scaleX(1.02);
+  }
+}
+
+@keyframes sratoMeHoverBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.1) rotate(-4deg);
+  }
+  65% {
+    transform: scale(0.97) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
 .srato-header-logo:hover .srato-flag-wave,
 .srato-header-logo:hover .srato-flag-wave-delayed {
-  animation: sratoFlagWave 1.2s ease-in-out 2;
+  animation: sratoFlagHoverWave 0.85s ease-in-out infinite;
+}
+
+.srato-header-logo:hover .srato-me-inner {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: sratoMeHoverBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .srato-header-logo:hover .srato-logo-mark {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
 }
 
 .srato-logo-mark {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Preloader chrome */
@@ -323,4 +578,136 @@
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* =========================================================
+   Service Icon Hover Choreography ("What we do" cards)
+   Unique GPU-only transform animation per discipline,
+   triggered solely on .group:hover (no perpetual idle loops)
+   ========================================================= */
+@keyframes svcIconCodeSnap {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  32% {
+    transform: scaleX(1.16) scaleY(0.94);
+  }
+  64% {
+    transform: scaleX(0.96) scaleY(1.03);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes svcIconPhoneHaptic {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+  44% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+  68% {
+    transform: translateY(-1px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes svcIconSparkTwinkle {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  38% {
+    transform: scale(1.22) rotate(18deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes svcIconTrendSurge {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(2px, -3px) scale(1.12);
+  }
+  74% {
+    transform: translate(1px, -1px) scale(1.03);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes svcIconShareBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  24% {
+    transform: scale(0.88) rotate(0deg);
+  }
+  58% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes svcIconClapSnap {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  34% {
+    transform: translateY(-1px) rotate(-12deg);
+  }
+  62% {
+    transform: translateY(0) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.svc-icon-digital-development,
+.svc-icon-mobile-applications,
+.svc-icon-ai-creative-advertising,
+.svc-icon-performance-marketing,
+.svc-icon-social-media-management,
+.svc-icon-creative-production {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.group:hover .svc-icon-digital-development {
+  animation: svcIconCodeSnap 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-mobile-applications {
+  animation: svcIconPhoneHaptic 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-ai-creative-advertising {
+  animation: svcIconSparkTwinkle 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-performance-marketing {
+  animation: svcIconTrendSurge 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-social-media-management {
+  animation: svcIconShareBounce 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-creative-production {
+  animation: svcIconClapSnap 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }

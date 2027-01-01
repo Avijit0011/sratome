@@ -77,7 +77,7 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
   return (
     <div
       role="status"
-      aria-label="Loading SRATO me"
+      aria-label="Loading Sratome"
       onClick={handleSkip}
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FEF4E4] cursor-pointer overflow-hidden ${
         phase === 'exiting' ? 'loader-exit pointer-events-none' : ''

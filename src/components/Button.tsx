@@ -8,7 +8,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     'bg-[#D9232E] text-white hover:bg-[#B91C25] border border-transparent shadow-sm',
   secondary:
-    'bg-white text-[#0E1324] border border-[#EADBC3] hover:border-[#0E1324] hover:bg-[#FFF9F0]',
+    'bg-white text-[#0E1324] border border-[#0E1324]/10 hover:border-[#0E1324] hover:bg-[#FFF9F0]',
   dark:
     'bg-[#0E1324] text-[#FEF4E4] hover:bg-[#1E2640] border border-transparent shadow-xs',
   gold:
@@ -24,7 +24,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap shrink-0 rounded-[8px] transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed';
+  't-press inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap shrink-0 rounded-[8px] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed';
 
 interface LinkButtonProps {
   to: string;

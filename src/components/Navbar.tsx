@@ -46,7 +46,7 @@ export function Navbar() {
       <div className="max-w-[1280px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
         <Link
           href="/"
-          aria-label="SRATO me Home"
+          aria-label="Sratome Home"
           className="srato-header-logo inline-flex items-center shrink-0 whitespace-nowrap focus-visible:rounded-sm"
         >
           <SratoLogo

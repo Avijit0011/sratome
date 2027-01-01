@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* SRATO me unified brand palette */
+  --color-brand-cream: #fef4e4;
+  --color-brand-cream-soft: #fff9f0;
+  --color-brand-white: #ffffff;
+  --color-brand-ink: #0e1324;
+  --color-brand-ink-soft: #1a2138;
+  --color-brand-muted: #555c6e;
+  --color-brand-red: #d9232e;
+  --color-brand-red-dark: #b81b24;
+  --color-brand-orange: #f95a2c;
+  --color-brand-gold: #f4b938;
+  --color-brand-border: #eadbc3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #fef4e4;
+    color: #0e1324;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d9232e;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal-item {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .marquee-track,
+    .srato-flag-wave,
+    .srato-path-draw,
+    .srato-pole-rise,
+    .srato-flag-pop,
+    .srato-word-enter,
+    .srato-tagline-enter,
+    .loader-bar-fill,
+    .loader-exit,
+    .hero-float-slow {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #d9232e;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* =========================================================
+   Hand-coded SVG SRATO me Logo Choreography
+   Used consistently across Preloader, Header, Hero, and Footer
+   ========================================================= */
+@keyframes sratoPathDraw {
+  0% {
+    stroke-dashoffset: 185;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes sratoPoleRise {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sratoFlagPop {
+  0% {
+    transform: scaleX(0) rotate(-6deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scaleX(1.06) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sratoFlagWave {
+  0%,
+  100% {
+    transform: rotate(0deg) skewY(0deg);
+  }
+  33% {
+    transform: rotate(2.4deg) skewY(-2deg);
+  }
+  66% {
+    transform: rotate(-1.6deg) skewY(1.8deg);
+  }
+}
+
+@keyframes sratoWordEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sratoMeStamp {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sratoTaglineEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.srato-path-draw {
+  stroke-dasharray: 185;
+  stroke-dashoffset: 185;
+  animation: sratoPathDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.srato-pole-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: 0;
+  animation: sratoPoleRise 0.32s 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.srato-flag-pop {
+  transform-box: fill-box;
+  transform-origin: left center;
+  opacity: 0;
+  animation: sratoFlagPop 0.42s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.srato-flag-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sratoFlagWave 2.4s ease-in-out infinite;
+}
+
+.srato-flag-wave-delayed {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sratoFlagWave 2.4s 1.25s ease-in-out infinite;
+}
+
+.srato-word-enter {
+  opacity: 0;
+  animation: sratoWordEnter 0.55s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.srato-me-stamp {
+  transform-box: fill-box;
+  transform-origin: center center;
+  opacity: 0;
+  animation: sratoMeStamp 0.48s 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.srato-tagline-enter {
+  opacity: 0;
+  animation: sratoTaglineEnter 0.5s 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header logo subtle hover boost */
+.srato-header-logo:hover .srato-flag-wave,
+.srato-header-logo:hover .srato-flag-wave-delayed {
+  animation-duration: 0.9s;
+}
+
+.srato-header-logo:hover .srato-logo-mark {
+  transform: translateY(-1px);
+}
+
+.srato-logo-mark {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Preloader chrome */
+@keyframes loaderProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loaderCurtainUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0.96;
+  }
+}
+
+.loader-bar-fill {
+  transform-origin: left center;
+  animation: loaderProgressFill 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-exit {
+  animation: loaderCurtainUp 0.52s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Gentle floating card & marquee */
+@keyframes heroFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-float-slow {
+  animation: heroFloatSlow 5s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}

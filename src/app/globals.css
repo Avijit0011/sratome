@@ -4,6 +4,11 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
+  /* Sratome 60-30-10 color rule */
+  --color-dominant: #fef4e4;      /* 60% — warm cream canvas */
+  --color-secondary: #0e1324;     /* 30% — ink navy structure & type */
+  --color-accent: #d9232e;        /* 10% — crimson CTAs, selections & focus */
+
   /* Sratome unified brand palette */
   --color-brand-cream: #fef4e4;
   --color-brand-cream-soft: #fff9f0;
@@ -16,6 +21,33 @@
   --color-brand-orange: #f95a2c;
   --color-brand-gold: #f4b938;
   --color-brand-border: #eadbc3;
+
+  /* 8-point spacing grid tokens */
+  --space-1: 0.5rem;   /*  8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --space-12: 6rem;    /* 96px */
+  --space-16: 8rem;    /* 128px */
+
+  /* Modular type scale (Major Third 1.250 from 16px base) */
+  --text-xs: 0.75rem;                                /* 12px */
+  --text-sm: 0.875rem;                               /* 14px */
+  --text-base: 1rem;                                 /* 16px */
+  --text-lg: 1.25rem;                                /* 20px */
+  --text-xl: 1.563rem;                               /* 25px */
+  --text-2xl: 1.953rem;                              /* 31.25px */
+  --text-3xl: 2.441rem;                              /* 39px */
+  --text-4xl: 3.052rem;                              /* 48.8px */
+  --text-display: clamp(2.441rem, 4.5vw, 3.815rem);  /* 39px -> 61px */
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
 }
 
 @layer base {
@@ -86,6 +118,60 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* GPU-only micro-interactions (8-point rhythm, unified ease) */
+.micro-card {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .micro-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.micro-link {
+  position: relative;
+}
+
+.micro-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.micro-icon {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-icon:hover,
+.micro-icon:focus-visible {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micro-card,
+  .micro-link::after,
+  .micro-icon {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 .reveal-item {
@@ -288,6 +374,167 @@
 .t-skel-bar {
   background-color: rgba(14, 19, 36, 0.08);
   animation: t-skel-pulse 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   Rare Achievement Unlocked toast (Xbox One rare popup style)
+   ========================================================= */
+@keyframes rareAchPop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rareAchSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.rare-ach-pill {
+  max-width: 56px;
+  height: 56px;
+  padding: 0;
+  animation: rareAchPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-pill.is-expanded {
+  max-width: 410px;
+}
+
+.rare-ach-pill.is-logo {
+  border-color: rgba(244, 185, 56, 0.55);
+}
+
+.rare-ach-pill.is-exiting {
+  max-width: 56px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.84);
+}
+
+.rare-ach-badge {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-diamond {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-diamond.is-hidden {
+  opacity: 0;
+  transform: scale(0.45) rotate(-25deg);
+}
+
+.rare-ach-icon-s {
+  opacity: 0;
+  transform: scale(0.5) rotate(12deg);
+  transition:
+    opacity 0.3s 0.08s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-s.is-shown {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.rare-ach-text {
+  opacity: 0;
+  min-width: 260px;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-pill.is-expanded .rare-ach-text {
+  opacity: 1;
+  transition-delay: 0.14s;
+}
+
+.rare-ach-pill.is-exiting .rare-ach-text {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.12s;
+}
+
+.rare-ach-slide {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-slide.is-swiped-up {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.rare-ach-slide-next {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1.5rem;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.rare-ach-slide-next.is-in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.rare-ach-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.rare-ach-pill.is-expanded .rare-ach-shimmer {
+  animation: rareAchSweep 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rare-ach-pill {
+    animation: none !important;
+    transition: none !important;
+    max-width: 390px;
+  }
+  .rare-ach-text {
+    transition: none !important;
+    opacity: 1;
+  }
+  .rare-ach-shimmer {
+    display: none;
+  }
 }
 
 .nav-link-underline {

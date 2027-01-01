@@ -25,6 +25,8 @@ import {InteractiveGlobe} from '../components/InteractiveGlobe';
 import {ProjectCard} from '../components/ProjectCard';
 import {FaqAccordion} from '../components/FaqAccordion';
 import {Reveal} from '../components/Reveal';
+import {IncursionEasterEgg} from '../components/IncursionEasterEgg';
+import {RareAchievementToast} from '../components/RareAchievementToast';
 
 const SERVICE_ICONS = [Code2, Smartphone, Sparkles, TrendingUp, Share2, Clapperboard];
 
@@ -100,10 +102,40 @@ export interface HomePageProps {
 
 export function HomePage({initialStats}: HomePageProps = {}) {
   const workTrackRef = useRef<HTMLDivElement | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [launchClicks, setLaunchClicks] = useState(0);
+  const [incursionActive, setIncursionActive] = useState(false);
+  const [showAchievement, setShowAchievement] = useState(false);
   const [stats, setStats] = useState({
     clientsCount: initialStats?.clientsCount ?? 12,
     revenueLakhs: initialStats?.revenueLakhs ?? '2.5',
   });
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleLaunchClick = () => {
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    const next = launchClicks + 1;
+    if (next >= 7) {
+      setLaunchClicks(0);
+      setIncursionActive(true);
+      return;
+    }
+    setLaunchClicks(next);
+    resetTimerRef.current = setTimeout(() => {
+      setLaunchClicks(0);
+      resetTimerRef.current = null;
+    }, 6000);
+  };
 
   useEffect(() => {
     // Skip redundant client fetch when fresh SSR stats were already passed in.
@@ -254,8 +286,8 @@ export function HomePage({initialStats}: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* SERVICES — Bold Modern Agency Grid */}
-      <section id="services" className="py-20 md:py-28 bg-[#FEF4E4] border-b border-[#0E1324]/8">
+      {/* SERVICES — 8pt asymmetric editorial grid */}
+      <section id="services" className="py-16 md:py-24 bg-[#FEF4E4] border-b border-[#0E1324]/8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
@@ -272,7 +304,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
+                className="micro-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
               >
                 All service details
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -294,7 +326,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               return (
                 <Reveal key={service.id} delayMs={idx * 45} className={spanClass}>
                   <article
-                    className={`group h-full rounded-[12px] border flex flex-col overflow-hidden transition-[border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`micro-card group h-full rounded-[12px] border flex flex-col overflow-hidden ${
                       isWideRow ? 'lg:grid lg:grid-cols-12' : ''
                     } ${
                       isDark
@@ -455,8 +487,8 @@ export function HomePage({initialStats}: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* WHY Sratome — Bold Ink Navy Contrast Split */}
-      <section className="py-20 md:py-28 bg-[#0E1324] text-white border-b border-[#1E2640]">
+      {/* WHY Sratome — 30% Ink Navy secondary band */}
+      <section className="py-16 md:py-24 bg-[#0E1324] text-white border-b border-[#1E2640]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-5 flex flex-col">
@@ -503,7 +535,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       </section>
 
       {/* PROCESS — Signature Golden Marigold Band */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/15 bg-[#F4B938] text-[#0E1324]">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/15 bg-[#F4B938] text-[#0E1324]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
@@ -525,28 +557,46 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               className="hidden lg:block absolute top-[21px] left-0 right-0 h-[1.5px] bg-[#0E1324]/25"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
-              {PROCESS_STAGES.map((stage, index) => (
-                <Reveal key={stage.number} delayMs={index * 65}>
-                  <div className="relative flex flex-col">
-                    <div className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-medium tabular-nums rounded-[8px] mb-6">
-                      {stage.number}
+              {PROCESS_STAGES.map((stage, index) => {
+                const isLaunch = stage.number === '04';
+                const isWarming = isLaunch && launchClicks >= 4 && launchClicks <= 6;
+                return (
+                  <Reveal key={stage.number} delayMs={index * 65}>
+                    <div className="relative flex flex-col">
+                      {isLaunch ? (
+                        <button
+                          type="button"
+                          onClick={handleLaunchClick}
+                          aria-label="04 Launch"
+                          style={{
+                            transform: isWarming ? 'scale(1.06)' : undefined,
+                          }}
+                          className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-medium tabular-nums rounded-[8px] mb-6 cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1324]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4B938]"
+                        >
+                          {stage.number}
+                        </button>
+                      ) : (
+                        <div className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-medium tabular-nums rounded-[8px] mb-6">
+                          {stage.number}
+                        </div>
+                      )}
+                      <h3 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0E1324] mb-2">
+                        {stage.title}
+                      </h3>
+                      <p className="text-[14.5px] leading-[1.6] text-[#0E1324]/80">
+                        {stage.description}
+                      </p>
                     </div>
-                    <h3 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0E1324] mb-2">
-                      {stage.title}
-                    </h3>
-                    <p className="text-[14.5px] leading-[1.6] text-[#0E1324]/80">
-                      {stage.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS (Skeleton loader cards — coming soon) */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/10 bg-white">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
@@ -623,7 +673,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-4">
@@ -653,7 +703,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
 
       {/* FINAL CTA */}
       <section className="bg-[#D9232E] text-white relative overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-24 relative z-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-8 space-y-5">
@@ -691,6 +741,17 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           </Reveal>
         </div>
       </section>
+      {incursionActive && (
+        <IncursionEasterEgg
+          onComplete={() => {
+            setIncursionActive(false);
+            setShowAchievement(true);
+          }}
+        />
+      )}
+      {showAchievement && (
+        <RareAchievementToast onComplete={() => setShowAchievement(false)} />
+      )}
     </div>
   );
 }
